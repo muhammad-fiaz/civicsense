@@ -15,7 +15,6 @@ venv/
 env/
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -67,9 +66,9 @@ weights/*.torchscript
 weights/*.mlpackage
 
 # Environment
-.env
-.env.local
 
 # Build artifacts
 *.whl
 *.tar.gz
+config.bat
+node_modules
