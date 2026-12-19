@@ -15,6 +15,7 @@
 [![Loguru](https://img.shields.io/badge/Loguru-Logging-Orange.svg)](https://github.com/Delgan/loguru)
 [![Ruff](https://img.shields.io/badge/Ruff-Linting-Cyan.svg)](https://docs.astral.sh/ruff/)
 [![Tests](https://img.shields.io/badge/Tests-72%20Passed-brightgreen.svg)]()
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
@@ -48,8 +49,8 @@ CivicSense monitors video feeds in real-time and detects when people throw waste
 
 ## Requirements
 
-- **Python 3.10 or later** — [Download Python](https://www.python.org/downloads/)
-- **UV package manager** — [Install UV](https://docs.astral.sh/uv/getting-started/installation/)
+- **Python 3.10 or later** - [Download Python](https://www.python.org/downloads/)
+- **UV package manager** - [Install UV](https://docs.astral.sh/uv/getting-started/installation/)
 - Camera (for live detection)
 - GPU recommended (CUDA support via PyTorch)
 
@@ -110,16 +111,16 @@ uv run launch.py api --port 8000
 
 ### Powered by YOLO26
 
-CivicSense uses **YOLO26** (You Only Look Once v26) — the latest real-time object detection model from Ultralytics — for identifying litter, waste objects, and persons in video frames. Combined with **YOLO26-Pose** for human pose estimation and **ByteTrack** for multi-object tracking.
+CivicSense uses **YOLO26** (You Only Look Once v26) - the latest real-time object detection model from Ultralytics - for identifying litter, waste objects, and persons in video frames. Combined with **YOLO26-Pose** for human pose estimation and **ByteTrack** for multi-object tracking.
 
 ### Hand & Person Detection
 
 CivicSense always detects the **hand position** of every person, whether throwing plastic, bottles, snack packs, or any other waste:
 
-- **Full person detection** — detects complete persons with pose keypoints (wrists, elbows) for precise hand tracking
-- **Partial person detection** — detects hands/arms visible at frame edges (e.g., someone throwing from a car window)
-- **Estimated hand positions** — when pose data is unavailable, hand positions are estimated from the person's bounding box (65% height, at body sides)
-- **Hand-waste proximity** — dynamically scales detection reach based on person size; checks if waste overlaps with person bbox (being held)
+- **Full person detection** - detects complete persons with pose keypoints (wrists, elbows) for precise hand tracking
+- **Partial person detection** - detects hands/arms visible at frame edges (e.g., someone throwing from a car window)
+- **Estimated hand positions** - when pose data is unavailable, hand positions are estimated from the person's bounding box (65% height, at body sides)
+- **Hand-waste proximity** - dynamically scales detection reach based on person size; checks if waste overlaps with person bbox (being held)
 
 ### Waste Types Detected
 
@@ -172,28 +173,28 @@ Each detection provides:
 
 ```
 civicsense/
-  launch.py              # Unified entry point (CLI, GUI, API)
-  pyproject.toml         # Project configuration
-  LICENSE                # GPL v3 License
-  CONTRIBUTING.md        # Contribution guidelines
-  civicsense/            # Library package
-    __init__.py
-    config/              # TOML configuration
-    core/                # Configuration, logging, exceptions, constants
-    database/            # SQLAlchemy models, repositories, migrations
-    ai/                  # YOLO26 detection, pose estimation, tracking
-    services/            # Business logic (incidents, evidence, analytics, export)
-    gui/                 # PySide6 desktop application (5 pages)
-    cli/                 # Command-line interface (detector, classifier)
-    api/                 # FastAPI REST API
-    dto/                 # Data Transfer Objects
-    interfaces/          # Runtime-checkable protocols
-    events/              # Event bus (pub-sub)
-    utils/               # Helper functions
-  weights/               # Model weights (yolo26n.pt, yolo26n-pose.pt)
-  detected/              # Detection outputs (screenshots, clips, annotated)
-  tests/                 # 72 tests (unit, ai, database)
-  logs/                  # Application logs
+ launch.py # Unified entry point (CLI, GUI, API)
+ pyproject.toml # Project configuration
+ LICENSE # GPL v3 License
+ CONTRIBUTING.md # Contribution guidelines
+ civicsense/ # Library package
+ __init__.py
+ config/ # TOML configuration
+ core/ # Configuration, logging, exceptions, constants
+ database/ # SQLAlchemy models, repositories, migrations
+ ai/ # YOLO26 detection, pose estimation, tracking
+ services/ # Business logic (incidents, evidence, analytics, export)
+ gui/ # PySide6 desktop application (5 pages)
+ cli/ # Command-line interface (detector, classifier)
+ api/ # FastAPI REST API
+ dto/ # Data Transfer Objects
+ interfaces/ # Runtime-checkable protocols
+ events/ # Event bus (pub-sub)
+ utils/ # Helper functions
+ weights/ # Model weights (yolo26n.pt, yolo26n-pose.pt)
+ detected/ # Detection outputs (screenshots, clips, annotated)
+ tests/ # 72 tests (unit, ai, database)
+ logs/ # Application logs
 ```
 
 ## Technology Stack
@@ -230,3 +231,7 @@ CIVICSENSE_AI_CONFIDENCE_THRESHOLD=0.15
 This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
 
 Copyright (c) 2026 Muhammad Fiaz
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
