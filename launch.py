@@ -6,13 +6,8 @@ Supports image detection, video detection, live camera, and web API.
 
 from __future__ import annotations
 
-import helpers.date_helper
-import helpers.file_helper
-import helpers.string_helper
-
 import sys
 import argparse
-
 
 def main() -> None:
     """Parse arguments and launch the appropriate CivicSense mode."""
@@ -60,7 +55,6 @@ def main() -> None:
     else:
         parser.print_help()
 
-
 def _run_detect(args: argparse.Namespace) -> None:
     """Run detection in CLI mode."""
     from civicsense.cli.detector import run_detection
@@ -71,7 +65,6 @@ def _run_detect(args: argparse.Namespace) -> None:
         confidence=args.conf,
         show_window=not args.no_gui,
     )
-
 
 def _run_gui(args: argparse.Namespace) -> None:
     """Launch the PySide6 GUI."""
@@ -100,7 +93,6 @@ def _run_gui(args: argparse.Namespace) -> None:
     window.show()
     sys.exit(app.exec())
 
-
 def _run_api(args: argparse.Namespace) -> None:
     """Launch the FastAPI server."""
     from civicsense.core.logging import setup_logging
@@ -113,7 +105,6 @@ def _run_api(args: argparse.Namespace) -> None:
     app = create_app()
     print(f"Starting CivicSense API server on {args.host}:{args.port}")
     uvicorn.run(app, host=args.host, port=args.port, reload=args.reload)
-
 
 if __name__ == "__main__":
     main()
